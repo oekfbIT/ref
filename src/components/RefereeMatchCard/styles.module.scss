@@ -36,8 +36,23 @@
 
 }
 
-h5, .h5 {
-    font-size: 0.75rem;
-    font-weight: 600;
-    max-width: 80px;
+.teams, .details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    text-align: center;
+}
+.team { min-width: 0; }
+.team h5 { margin-top: 10px; overflow-wrap: anywhere; font-size: 14px; }
+.logo { width: 64px; height: 64px; object-fit: contain; margin: auto; }
+.dress { width: 64px; height: 90px; object-fit: contain; margin: auto; }
+.status { text-align: center; color: orange; font-weight: 600; }
+.venue { max-width: 150px; overflow-wrap: anywhere; font-size: 14px; }
+.venue span, .venue strong { display: block; margin-bottom: 4px; }
+.venue span { color: orange; }
+.container { min-width: 0; }
+@media (max-width: 767px) {
+    .container > div { padding: 16px; }
+    .teams :global(.score) { padding: 8px; min-width: 0; font-size: 18px; }
 }

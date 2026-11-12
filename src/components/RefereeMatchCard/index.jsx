@@ -72,52 +72,27 @@ const RefereeMatchCard = ({ match, index, variant = 'basic' }) => {
                 style={{ paddingBottom: variant !== 'extended' ? 'var(--card-padding)' : 10, cursor: 'pointer' }}
                 onClick={() => (window.location.href = `/matches/${match.id}`)}
             >
-                {/* Team Logos and Score */}
-                <div className="d-flex align-items-center justify-content-between p-relative">
-                    <img className="club-logo" src={homeTeam.logo || ''} alt={homeTeam.name || 'Home Team'} />
+                <div className={styles.teams}>
+                    <div className={styles.team}>
+                        {homeTeam.logo && <img className={styles.logo} src={homeTeam.logo} alt="" />}
+                        <h5>{homeTeam.name || 'Home Team'}</h5>
+                    </div>
                     <Score team1={match?.score?.home || 0} team2={match?.score?.away || 0} variant="alt" />
-                    <img className="club-logo" src={awayTeam.logo || ''} alt={awayTeam.name || 'Away Team'} />
-                </div>
-
-                {/* Team Names and Match Status */}
-                <div className="d-flex justify-content-between g-30">
-                    <div style={{ minWidth: 0, maxWidth: "100px" }}>
-                        <h5 className={styles.h5}>{homeTeam.name || 'Home Team'}</h5>
-                    </div>
-
-                    <div>
-                        <h4 style={{ color: "orange", textAlign: "center" }} className="text-12 text-overflow">Status:</h4>
-                        <h2 style={{ textAlign: "center", maxWidth: "150px", height: "auto" }} className="text-12 text-overflow">
-                            {matchStatus(match)}
-                        </h2>
-                    </div>
-
-                    <div className="text-right" style={{ minWidth: 0, maxWidth: "100px", textAlign: "right" }}>
-                        <h5 className={styles.h5}>{awayTeam.name || 'Away Team'}</h5>
+                    <div className={styles.team}>
+                        {awayTeam.logo && <img className={styles.logo} src={awayTeam.logo} alt="" />}
+                        <h5>{awayTeam.name || 'Away Team'}</h5>
                     </div>
                 </div>
-
-                {/* Team Dress and Match Date/Location */}
-                <div className="d-flex justify-content-center g-30">
-                    <img className="club-dress" src={homeTeam?.dress || ''} alt={homeTeam.name || 'Home Team'} />
-
-                    <div className="d-flex flex-column justify-content-center g-5">
-                        <h4 style={{ color: "orange", textAlign: "center" }} className="text-12 text-overflow">Spielplatz:</h4>
-                        {/* Location */}
-                        <h2 style={{ textAlign: "center", maxWidth: "150px", height: "auto" }} className="text-12 text-overflow">
-                            {match?.details?.location || 'Nicht Zugeordnet'}
-                        </h2>
-                        {/* Date */}
-                        <h2 style={{ textAlign: "center", maxWidth: "150px", height: "auto" }} className="text-12 text-overflow">
-                            {formatDate(match?.details?.date) || 'Invalid Date'}
-                        </h2>
-                        {/* Time */}
-                        <h2 style={{ textAlign: "center", maxWidth: "150px", height: "auto" }} className="text-12 text-overflow">
-                            {formatTime(match?.details?.date) || 'Invalid Time'}
-                        </h2>
+                <div className={styles.status}>{matchStatus(match)}</div>
+                <div className={styles.details}>
+                    <div>{homeTeam.dress && <img className={styles.dress} src={homeTeam.dress} alt={`Trikot ${homeTeam.name || 'Heim'}`} />}</div>
+                    <div className={styles.venue}>
+                        <span>Spielplatz:</span>
+                        <strong>{match?.details?.location || 'Nicht Zugeordnet'}</strong>
+                        <div>{formatDate(match?.details?.date)}</div>
+                        <div>{formatTime(match?.details?.date)}</div>
                     </div>
-
-                    <img className="club-dress" src={awayTeam?.dress || ''} alt={awayTeam.name || 'Away Team'} />
+                    <div>{awayTeam.dress && <img className={styles.dress} src={awayTeam.dress} alt={`Trikot ${awayTeam.name || 'Auswärts'}`} />}</div>
                 </div>
             </div>
 

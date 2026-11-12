@@ -519,3 +519,37 @@ h4 {
     border-radius: 5px;
     margin: 0px 10px;
 }
+
+.trainerGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 20px;
+}
+.trainerTeam {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.trainerPhoto { width: 80px; height: 100px; object-fit: cover; }
+.teamName { height: auto; overflow-wrap: anywhere; }
+.cardColumn, .middleCol { min-width: 0; overflow-wrap: anywhere; }
+.buttonRow { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 767px) {
+    .card { padding: 16px; }
+    .grid { padding: 0; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid > .middleCol { grid-column: 1 / -1; grid-row: 2; text-align: center; }
+    .teamName { max-width: 100%; margin-bottom: 12px; }
+    .clubLogo { width: 64px; height: 64px; object-fit: contain; }
+    .location { margin-top: 12px; }
+    .grid2 { padding: 0; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid2 > * { min-width: 0; overflow-wrap: anywhere; }
+    .buttonRow > button { width: 100%; margin: 0; }
+    .modalContent { padding: 16px; overflow-y: auto; }
+    .goalModalContent { overflow: hidden; }
+}

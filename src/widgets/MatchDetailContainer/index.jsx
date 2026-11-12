@@ -51,15 +51,15 @@ const TeamCard = ({ team, isHome }) => (
     </div>
 );
 
-const TrainerCard = ({ team, isHome }) => (
+const TrainerCard = ({ trainer }) => (
     <div className={styles.cardColumn}>
         <img
-            className={styles.clubLogo}
-            src={team.coach?.image_url || 'https://firebasestorage.googleapis.com/v0/b/oekfbbucket.appspot.com/o/adminfiles%2FpendingPlayer.png?alt=media&token=b504ecd3-3c5d-4f88-b629-e901c51f5bb4'}
-            alt={team.coach?.name || "Nicht genannt"}
+            className={styles.trainerPhoto}
+            src={trainer?.image || trainer?.image_url || 'https://firebasestorage.googleapis.com/v0/b/oekfbbucket.appspot.com/o/adminfiles%2FpendingPlayer.png?alt=media&token=b504ecd3-3c5d-4f88-b629-e901c51f5bb4'}
+            alt={trainer?.name || "Nicht genannt"}
         />
         <div className={styles.teamName}>
-            <h5>{team.coach?.name || "Nicht genannt"}</h5>
+            <h5>{trainer?.name || "Nicht genannt"}</h5>
         </div>
     </div>
 );
@@ -441,12 +441,14 @@ const RefDetailContainer = ({id}) => {
 
             <div className={styles.card}>
                 <h2>Trainer</h2>
-                <div className={styles.grid}>
-                    <TrainerCard team={homeTeam} isHome={true}/>
-                    <div className={styles.middleCol}>
-
-                    </div>
-                    <TrainerCard team={awayTeam} isHome={false}/>
+                <div className={styles.trainerGrid}>
+                    {[homeTeam, awayTeam].map((team, index) => (
+                        <div className={styles.trainerTeam} key={index}>
+                            <h5>{team.name}</h5>
+                            <TrainerCard trainer={team.coach}/>
+                            {team.altCoach && <TrainerCard trainer={team.altCoach}/>}
+                        </div>
+                    ))}
                 </div>
             </div>
 
@@ -468,7 +470,7 @@ const RefDetailContainer = ({id}) => {
             </div>
 
             <div className={styles.card}>
-                <div className="d-flex justify-content-center p-2">
+                <div className={styles.buttonRow}>
                     <button
                         className={styles.btnGreen}
                         onClick={handleAction}
@@ -508,7 +510,7 @@ const RefDetailContainer = ({id}) => {
             </div>
 
             <div className={styles.card}>
-                <div className="d-flex justify-content-center p-2">
+                <div className={styles.buttonRow}>
                     <button
                         className={styles.destroy}
                         onClick={openGameResetModal}

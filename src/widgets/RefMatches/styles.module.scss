@@ -115,3 +115,8 @@
     flex-direction: row;
     justify-content: center;
 }
+
+@media (max-width: 767px) {
+    .scroll { height: auto; overflow: visible; min-width: 0; }
+    .scroll_track { padding: 0 12px 12px; height: auto !important; overflow: visible !important; }
+}
