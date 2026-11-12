@@ -1,24 +1,14 @@
-// utils/time.js
+// Match clock timestamps represent absolute instants, regardless of device timezone.
 export const getElapsedTime = (startTime) => {
-    if (!startTime) return 0;
+    if (typeof startTime !== 'string' || !startTime.trim()) return 0;
 
-    // Ensure startTime is treated as local time
-    const [datePart, timePart] = startTime.split('T');
-    const [year, month, day] = datePart.split('-');
-    const [hour = 0, minute = 0, second = 0] = timePart?.split(':') || [];
+    const timestamp = startTime.trim();
+    // Older timezone-less API values are interpreted as UTC, never device-local time.
+    const normalized = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(timestamp)
+        ? timestamp
+        : `${timestamp}Z`;
+    const start = Date.parse(normalized);
+    if (!Number.isFinite(start)) return 0;
 
-    const start = new Date(
-        parseInt(year),
-        parseInt(month) - 1,
-        parseInt(day),
-        parseInt(hour),
-        parseInt(minute),
-        parseInt(second)
-    );
-
-    const now = new Date(); // local time
-    const elapsedMilliseconds = now - start;
-    const elapsedSeconds = Math.floor(elapsedMilliseconds / 1000);
-
-    return elapsedSeconds;
+    return Math.max(0, Math.floor((Date.now() - start) / 1000));
 };
