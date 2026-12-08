@@ -36,23 +36,36 @@ const StyledPlayerRow = styled(StyledRow)`
     }
 
     /* Icon styling */
+    &[aria-pressed="true"] .main {
+        border-color: var(--accent);
+    }
+
     .icon {
         animation: rotate-center 3s ease-in-out infinite;
     }
 `;
 
 // PlayerRow component
-const PlayerRow = ({ player, index, onClick }) => {
+const PlayerRow = ({ player, index, onClick, selected, disabled = false }) => {
     const { direction } = useThemeProvider();
 
-    const handleClick = () => {
-        console.log(`PlayerRow clicked: ${player.name}`); // Debugging
-        onClick(); // Trigger the click event
-    };
+    const selectable = selected !== undefined;
+    const handleClick = () => { if (!disabled) onClick(); };
 
     return (
         <Spring index={index} type="slideUp">
-            <StyledPlayerRow className={`${direction} reverse label h5`} onClick={handleClick} style={{ cursor: 'pointer' }}>
+            <StyledPlayerRow className={`${direction} reverse label h5`} onClick={handleClick}
+                style={{ cursor: disabled ? 'default' : 'pointer' }}
+                role={selectable ? 'button' : undefined}
+                tabIndex={selectable && !disabled ? 0 : undefined}
+                aria-pressed={selected}
+                aria-disabled={selectable ? disabled : undefined}
+                onKeyDown={selectable ? event => {
+                    if (event.key === ' ' || event.key === 'Enter') {
+                        event.preventDefault();
+                        handleClick();
+                    }
+                } : undefined}>
                 <div className="media">
                     <LazyLoadImage
                         className={styles.playerImg}
@@ -64,7 +77,8 @@ const PlayerRow = ({ player, index, onClick }) => {
                 <div className="main d-flex align-items-center justify-content-between">
                     {player.name} ({player.number})
 
-                    <div>
+                    <div className="d-flex align-items-center g-8">
+                        {selected && <span aria-hidden="true">✓</span>}
                         {player.yellow_card >=  1 && (
                             <span key={player.id} className={`${styles.karte} ${styles.yellow} ${styles[direction]}`} />
                         )}
@@ -92,10 +106,12 @@ PlayerRow.propTypes = {
         number: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
         image: PropTypes.string.isRequired,
         isCaptain: PropTypes.bool,
-        yellow_card: PropTypes.bool,
+        yellow_card: PropTypes.oneOfType([PropTypes.number, PropTypes.bool]),
         substitutes: PropTypes.bool, // assuming this is a boolean
     }).isRequired,
     index: PropTypes.number.isRequired,
+    selected: PropTypes.bool,
+    disabled: PropTypes.bool,
     onClick: PropTypes.func.isRequired, // Ensure onClick is passed as a required function
 };
 

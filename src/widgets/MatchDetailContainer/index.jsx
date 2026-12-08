@@ -379,11 +379,9 @@ const RefDetailContainer = ({id}) => {
             case 'second':
                 return <SecondHalfView match={match} onPlayerClick={(player) => handleItemClick(player, 'player')} onGoalClick={(goal) => handleItemClick(goal, 'goal')} activeTab={activeTab} setActiveTab={setActiveTab} teamID={getActiveTeamId()} refetch={fetchMatch} />;
             case 'completed':
-                return <CompleteEndView match={match} onPlayerClick={(player) => handleItemClick(player, 'player')} activeTab={activeTab} setActiveTab={setActiveTab} onConfirm={fetchMatch} />;
             case 'submitted':
-                return <CompleteEndView match={match} onPlayerClick={(player) => handleItemClick(player, 'player')} activeTab={activeTab} setActiveTab={setActiveTab} onConfirm={fetchMatch} />;
             case 'abbgebrochen':
-                return <CompleteEndView match={match} onPlayerClick={(player) => handleItemClick(player, 'player')} activeTab={activeTab} setActiveTab={setActiveTab} onConfirm={fetchMatch} />;
+                return <CompleteEndView key={match.id} match={match} onConfirm={fetchMatch} />;
             default:
                 return <div>Invalid match status</div>;
         }
@@ -471,17 +469,11 @@ const RefDetailContainer = ({id}) => {
 
             <div className={styles.card}>
                 <div className={styles.buttonRow}>
-                    <button
-                        className={styles.btnGreen}
-                        onClick={handleAction}
-                        disabled={
-                            !!teamError || // Disable the button if there's an error with the team players
-                            (match.status === 'completed' && (!match.bericht || match.bericht === "")) ||
-                            ['completed'].includes(match.status)
-                        }
-                    >
-                        {matchStatusText(match.status)}
-                    </button>
+                    {!['completed', 'abbgebrochen'].includes(match.status) && (
+                        <button className={styles.btnGreen} onClick={handleAction} disabled={match.status !== 'submitted' && !!teamError}>
+                            {matchStatusText(match.status)}
+                        </button>
+                    )}
                     {match.status !== "pending" || "abbgebrochen" && (
                         <button
                             className={styles.btnOrange}
@@ -597,7 +589,7 @@ const RefDetailContainer = ({id}) => {
                         <button
                             className={styles.destroy}
                             onClick={executeGameReset}
-                            disabled={resetting}
+                            disabled={resetting || match.report_submitted}
                             type="button"
                         >
                             {resetting ? 'Wird zurückgesetzt...' : 'Spiel Zurücksetzen'}
@@ -620,7 +612,7 @@ const RefDetailContainer = ({id}) => {
                         <button
                             className={styles.destroy}
                             onClick={executeHTReset}
-                            disabled={resetting}
+                            disabled={resetting || match.report_submitted}
                             type="button"
                         >
                             {resetting ? 'Wird zurückgesetzt...' : 'Halbzeit Zurücksetzen'}

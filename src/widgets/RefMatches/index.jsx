@@ -15,7 +15,7 @@ import RefereeMatchCard from "@components/RefereeMatchCard";
 import { useThemeProvider } from '@contexts/themeContext';
 
 // Utils
-const VISIBLE_STATUSES = new Set(['pending', 'first', 'halftime', 'second']);
+const VISIBLE_STATUSES = new Set(['pending', 'first', 'halftime', 'second', 'completed', 'abbgebrochen']);
 
 const getDateKey = (dateString) => {
     const date = new Date(dateString);
@@ -47,11 +47,12 @@ const RefMatches = () => {
         fetchMatches();
     }, []); // Empty dependency array ensures this effect runs once
 
-    // A referee sees only scheduled or live matches on today or a future date.
-    // This single list supplies both the date navigator and the cards.
+    // Keep submitted matches accessible until the referee closes them.
     const visibleMatches = matches.filter(match => {
         const dateKey = getDateKey(match?.details?.date);
-        return dateKey !== null && dateKey >= getTodayDateKey() && VISIBLE_STATUSES.has(match.status);
+        const needsReport = ['completed', 'abbgebrochen'].includes(match.status) && !match.report_submitted;
+        return dateKey !== null && (needsReport || match.status === 'submitted' || dateKey >= getTodayDateKey() &&
+            VISIBLE_STATUSES.has(match.status) && !match.report_submitted);
     });
 
     const filteredMatches = visibleMatches

@@ -14,11 +14,12 @@ class ApiService {
     const normalizedEndpoint = String(endpoint).replace(/^\/+/, "");
     const token = this.getCookie("authToken");
     const url = `${this.baseURL}/${normalizedEndpoint}`;
+    const isFormData = body instanceof FormData;
     const options = {
       method,
       headers: {
         Accept: "application/json",
-        ...(body !== null ? { "Content-Type": "application/json" } : {}),
+        ...(body !== null && !isFormData ? { "Content-Type": "application/json" } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...headers,
       },
@@ -26,7 +27,7 @@ class ApiService {
     };
 
     if (body !== null) {
-      options.body = JSON.stringify(body);
+      options.body = isFormData ? body : JSON.stringify(body);
     }
 
     const response = await fetch(url, options);

@@ -37,6 +37,7 @@ import Vertrag from "@pages/Vertrag";
 import Finanzen from "@pages/Finanzen";
 import MatchesOverview from "@pages/MatchesOverview";
 import MatchDetailPage from "@pages/MatchDetailPage";
+import IncidentReportPage from "@pages/IncidentReportPage";
 import {MinuteProvider} from "@widgets/MatchDetailContainer/MinuteContext";
 
 // Lazy-loaded pages
@@ -124,6 +125,7 @@ const App = () => {
                                                     <Route path="/matches" element={<PrivateRoute><MatchesOverview /></PrivateRoute>} />
                                                     <Route path="/office/finanzen" element={<PrivateRoute><Finanzen /></PrivateRoute>} />
                                                     <Route path="/matches/:id" element={<PrivateRoute><MatchDetailPage /></PrivateRoute>} />
+                                                    <Route path="/matches/:id/incident" element={<PrivateRoute><IncidentReportPage /></PrivateRoute>} />
 
 
                                                     <Route path="/game-summary" element={<PrivateRoute><GameSummary /></PrivateRoute>} />

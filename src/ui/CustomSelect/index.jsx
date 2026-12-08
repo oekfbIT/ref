@@ -34,6 +34,8 @@ const CustomSelect = ({options, value, onChange, variant = 'basic', ...props}) =
         classNamePrefix: 'select',
         id: props.id || uniqueId,
         isSearchable: true,
+        isDisabled: props.isDisabled,
+        'aria-labelledby': props['aria-labelledby'],
         options,
         value,
         onChange,
