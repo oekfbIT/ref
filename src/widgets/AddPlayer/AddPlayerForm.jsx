@@ -171,12 +171,14 @@ const AddPlayerForm = ({ teamID }) => {
                     />
                 </div>
                 <div className={styles.column}>
-                    <label htmlFor="birthday" style={{ marginBottom: '10px' }}>Geburtstag (Jahr)</label>
+                    <label htmlFor="birthday" style={{ marginBottom: '10px' }}>Geburtsdatum</label>
                     <input
                         id="birthday"
                         className={classNames('field', { 'field--error': errors.birthday })}
-                        type="number"
-                        placeholder="Geburtstag (Jahr)"
+                        type="date"
+                        required
+                        min="1940-01-01"
+                        max={`${new Date().getFullYear() - 10}-12-31`}
                         {...register('birthday', { required: true })}
                     />
                 </div>
